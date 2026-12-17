@@ -1,5 +1,9 @@
 # @webship.co/workspace-spring-boot
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-spring-boot) · [GitHub](https://github.com/webship/workspace-spring-boot) · [Issues](https://github.com/webship/workspace-spring-boot/issues) · [Releases](https://github.com/webship/workspace-spring-boot/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/spring-boot) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Spring Boot for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that makes a
 real Spring Boot app in containers (a new app made with Spring Initializr, or the Spring PetClinic sample, at the
 current Spring Boot release, built with its own Maven wrapper on the current long-term-support JDK and run as a
@@ -18,7 +22,7 @@ It is made from the reference platform plugin, `@webship.co/workspace-wordpress`
 Strapi plugin runs its server: a generic project whose web container runs the app as a daemon, with the router
 of the container tool sending the project's address to the app's port.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -27,6 +31,8 @@ bash core/scripts/plugins.sh --activate spring-boot --with-needs                
 bash core/scripts/plugins.sh --install spring-boot                                      # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure spring-boot                                    # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require spring-boot --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays. `--remove spring-boot` then takes the package
@@ -103,6 +109,17 @@ plugin keeps the shape of the reference and changes only this:
 
 No public domain, no hosted service and no account anywhere: the app answers at `https://<name>.ddev.site`
 through the container tool's router.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Spring Boot (the build makes them with its own tools).
+
+| User | Role in Spring Boot | What they can do |
+| --- | --- | --- |
+| `administrator` | ADMIN | Admin pages |
+| `user` | USER | App pages |
+
+Roles as Spring Boot documents them: https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html
 
 ## The commands
 
